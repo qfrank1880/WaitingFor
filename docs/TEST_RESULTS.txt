@@ -1,0 +1,169 @@
+Sanitized output from the GitHub upload-tree rerun.
+Workspace/environment paths were replaced; this is not the original raw log.
+Notification matching uses synthetic backends. No real QQ message E2E is claimed.
+
+PASS native PrintWindow / DWM boundary at Qt DPR 1.25 saved 800 500 all four window corners; ten native hotkey messages => one card.
+PASS save and check icon before OCR finishes; UI timer and native toggle remain responsive; icon restores after 1500 ms.
+PASS accept at 1.001 seconds and identical pixels with negative monitor coordinates.
+PASS ignore desktop, taskbars, self and minimized foreground without inserting records.
+PASS capture failure => cross, 1500 ms reset, no result balloon and no added record.
+PASS config reload overrides retired SQLite keys; occupied capture key warns once, toggle and tray board still operate.
+PASS default config creation, invalid JSON fallback and independent registration with an invalid toggle key.
+PASS date regression: oldest first, yellow at day 3, red at day 7, day 14 active, day 15 archived.
+FINAL CAPTURE REGRESSION PASSED
+PASS native PrintWindow / DWM boundary at Qt DPR 1.5 saved 960 600 all four window corners; ten native hotkey messages => one card.
+PASS save and check icon before OCR finishes; UI timer and native toggle remain responsive; icon restores after 1500 ms.
+PASS accept at 1.001 seconds and identical pixels with negative monitor coordinates.
+PASS ignore desktop, taskbars, self and minimized foreground without inserting records.
+PASS capture failure => cross, 1500 ms reset, no result balloon and no added record.
+PASS config reload overrides retired SQLite keys; occupied capture key warns once, toggle and tray board still operate.
+PASS default config creation, invalid JSON fallback and independent registration with an invalid toggle key.
+PASS date regression: oldest first, yellow at day 3, red at day 7, day 14 active, day 15 archived.
+FINAL CAPTURE REGRESSION PASSED
+PASS real zh-Hans-CN OCR pre-fills only a candidate; Enter confirms; late candidates preserve typed and confirmed names.
+PASS missing WinRT OCR import is handled without an exception.
+PASS missing Chinese OCR: two starts, one lifetime balloon, one diagnostic line per start, saved images and manual entry continue.
+PASS clear confirmation/cancel, active+archived+backup+loose images removed, database compacted, events/config/notice state preserved.
+PASS stale OCR, picture and pending capture results discarded after clear, including reused SQLite IDs.
+PASS remote URLs stay text; embedded images decode locally with network calls forbidden.
+PASS existing database upgrade preserves records, original images and archives while retiring SQLite shortcut settings.
+SECOND BATCH PASSED
+PASS key panel visible, native hotkey records without triggering capture, new combos recorded and atomically saved, live bindings replaced.
+PASS occupied new combo leaves previous native keys and config intact, with an inline error.
+PASS invalid combo and file-write failure restore old bindings; Esc closes the panel without losing hotkeys.
+PASS restart reloads four shortcuts from config.json.
+PASS frameless/translucent Sea panel, fixed day/photo anchors, visible who/what, font weights, grip and blank-area drag dispatch.
+PASS inline key drawer opens, completes and cancels through the original controller signals.
+PASS input Return creates records, OCR-empty inline name confirms, and double-click editing retains existing name/subject round-trip.
+PASS Ctrl+V picture capture, click-to-preview original, second-click close and hide-time preview/timer cleanup.
+PASS one-click archive, active/closed counts and folded archive drawer.
+PASS exactly 14 static wave ticks, 4-pixel gaps, 0/3/7/14/15-day heads, threshold markers and zero animation timers.
+SEA UI PASSED
+test_deferred_config_warning_stays_on_tray_and_notice_remains_clickable (__main__.ControllerTests.test_deferred_config_warning_stays_on_tray_and_notice_remains_clickable) ... ok
+test_existing_confirmed_targets_are_synchronized_before_start (__main__.ControllerTests.test_existing_confirmed_targets_are_synchronized_before_start) ... ok
+test_native_balloon_still_sets_no_sound_flag (__main__.ControllerTests.test_native_balloon_still_sets_no_sound_flag) ... ok
+test_permission_denied_does_not_stop_manual_board (__main__.ControllerTests.test_permission_denied_does_not_stop_manual_board) ... ok
+test_reminder_keeps_cards_active_and_private_clear_and_click (__main__.ControllerTests.test_reminder_keeps_cards_active_and_private_clear_and_click) ... ok
+test_reply_notice_click_opens_and_warning_tray_click_never_opens (__main__.ControllerTests.test_reply_notice_click_opens_and_warning_tray_click_never_opens) ... ok
+test_seed_failure_disables_without_subscribing_and_manual_board_survives (__main__.ControllerTests.test_seed_failure_disables_without_subscribing_and_manual_board_survives) ... ok
+test_targets_follow_confirmation_archive_and_clear_with_fallback_reminder (__main__.ControllerTests.test_targets_follow_confirmation_archive_and_clear_with_fallback_reminder) ... ok
+test_close_interrupts_pending_poll_snapshot (__main__.FallbackTests.test_close_interrupts_pending_poll_snapshot) ... ok
+test_fallback_idle_wakeup_order_dedup_and_suspend (__main__.FallbackTests.test_fallback_idle_wakeup_order_dedup_and_suspend) ... ok
+test_real_quarter_second_cadence_and_fast_close_during_wait (__main__.FallbackTests.test_real_quarter_second_cadence_and_fast_close_during_wait) ... POLL_METRICS {"intervals_seconds": [0.25, 0.2649999999994179, 0.26599999999962165], "close_seconds": 0.0}
+ok
+test_revoked_permission_stops_before_next_snapshot (__main__.FallbackTests.test_revoked_permission_stops_before_next_snapshot) ... ok
+test_stale_snapshot_does_not_emit_after_epoch_change (__main__.FallbackTests.test_stale_snapshot_does_not_emit_after_epoch_change) ... ok
+test_successful_event_subscription_closes_startup_gap_without_polling (__main__.FallbackTests.test_successful_event_subscription_closes_startup_gap_without_polling) ... ok
+test_bad_notification_does_not_kill_gate (__main__.GateAndMatcherTests.test_bad_notification_does_not_kill_gate) ... ok
+test_cooldown_duplicates_candidates_and_current_cards (__main__.GateAndMatcherTests.test_cooldown_duplicates_candidates_and_current_cards) ... ok
+test_history_and_in_process_id_deduplication (__main__.GateAndMatcherTests.test_history_and_in_process_id_deduplication) ... ok
+test_legacy_id_file_is_not_read_written_or_deleted (__main__.GateAndMatcherTests.test_legacy_id_file_is_not_read_written_or_deleted) ... ok
+test_same_id_body_update_after_cooldown_is_a_new_version (__main__.GateAndMatcherTests.test_same_id_body_update_after_cooldown_is_a_new_version) ... ok
+test_same_id_new_creation_time_and_unchanged_payload_notifies (__main__.GateAndMatcherTests.test_same_id_new_creation_time_and_unchanged_payload_notifies) ... ok
+test_seeded_payload_stays_history_but_later_updates_are_visible (__main__.GateAndMatcherTests.test_seeded_payload_stays_history_but_later_updates_are_visible) ... ok
+test_updated_body_mention_does_not_replace_sender_or_write_files (__main__.GateAndMatcherTests.test_updated_body_mention_does_not_replace_sender_or_write_files) ... ok
+test_card_between_last_observation_and_update_is_not_reminded (__main__.GateReadRecoveryTests.test_card_between_last_observation_and_update_is_not_reminded) ... ok
+test_new_id_retry_after_binding_exception_none_or_text_error_is_new (__main__.GateReadRecoveryTests.test_new_id_retry_after_binding_exception_none_or_text_error_is_new) ... ok
+test_access_denied_unspecified_and_missing_dependency_are_silent (__main__.ListenerTests.test_access_denied_unspecified_and_missing_dependency_are_silent) ... ok
+test_diagnostic_write_failure_still_degrades_without_raising (__main__.ListenerTests.test_diagnostic_write_failure_still_degrades_without_raising) ... ok
+test_disabled_diagnostics_have_stage_type_code_and_no_content (__main__.ListenerTests.test_disabled_diagnostics_have_stage_type_code_and_no_content) ... ok
+test_event_delivery_no_polling_revoke_and_unsubscribe (__main__.ListenerTests.test_event_delivery_no_polling_revoke_and_unsubscribe) ... ok
+test_subscription_failure_and_pending_start_are_silent (__main__.ListenerTests.test_subscription_failure_and_pending_start_are_silent) ... ok
+test_casefold_notes_and_word_boundaries (__main__.ParserTests.test_casefold_notes_and_word_boundaries) ... ok
+test_chinese_and_slack_groups (__main__.ParserTests.test_chinese_and_slack_groups) ... ok
+test_chinese_unread_and_system_messages (__main__.ParserTests.test_chinese_unread_and_system_messages) ... ok
+test_english_names_do_not_match_inside_other_names_or_phrases (__main__.ParserTests.test_english_names_do_not_match_inside_other_names_or_phrases) ... ok
+test_mail_and_browser_header_order (__main__.ParserTests.test_mail_and_browser_header_order) ... ok
+test_own_notifications_and_body_mentions (__main__.ParserTests.test_own_notifications_and_body_mentions) ... ok
+test_private_title_wins_over_body_colon (__main__.ParserTests.test_private_title_wins_over_body_colon) ... ok
+test_teams_discord_telegram_and_slack (__main__.ParserTests.test_teams_discord_telegram_and_slack) ... ok
+test_unknown_app_and_missing_metadata (__main__.ParserTests.test_unknown_app_and_missing_metadata) ... ok
+test_denied_access_skips_both_stages (__main__.ProbeTests.test_denied_access_skips_both_stages) ... ok
+test_failed_snapshot_does_not_skip_subscription (__main__.ProbeTests.test_failed_snapshot_does_not_skip_subscription) ... ok
+test_snapshot_then_subscription_and_count_without_reading_fields (__main__.ProbeTests.test_snapshot_then_subscription_and_count_without_reading_fields) ... ok
+test_subscription_failure_preserves_successful_snapshot (__main__.ProbeTests.test_subscription_failure_preserves_successful_snapshot) ... ok
+test_event_startup_gap_timeout_does_not_kill_event_delivery_or_add_polling (__main__.SnapshotRecoveryTests.test_event_startup_gap_timeout_does_not_kill_event_delivery_or_add_polling) ... ok
+test_one_real_five_second_timeout_recovers_and_still_delivers (__main__.SnapshotRecoveryTests.test_one_real_five_second_timeout_recovers_and_still_delivers) ... ok
+test_revocation_stops_at_first_denied_check_not_third_failure (__main__.SnapshotRecoveryTests.test_revocation_stops_at_first_denied_check_not_third_failure) ... ok
+test_success_between_two_failure_pairs_resets_the_budget (__main__.SnapshotRecoveryTests.test_success_between_two_failure_pairs_resets_the_budget) ... ok
+test_three_consecutive_failures_stop_and_log_once_without_content (__main__.SnapshotRecoveryTests.test_three_consecutive_failures_stop_and_log_once_without_content) ... ok
+test_timeout_during_close_is_not_counted_or_logged (__main__.SnapshotRecoveryTests.test_timeout_during_close_is_not_counted_or_logged) ... ok
+test_cancel_pending_probe_closes_file_and_leaves_no_task (__main__.VersionProbeTests.test_cancel_pending_probe_closes_file_and_leaves_no_task) ... ok
+test_collect_caps_at_ten_minutes_and_keeps_five_second_schedule (__main__.VersionProbeTests.test_collect_caps_at_ten_minutes_and_keeps_five_second_schedule) ... ok
+test_csv_has_only_metadata_while_both_change_counts_are_correct (__main__.VersionProbeTests.test_csv_has_only_metadata_while_both_change_counts_are_correct) ... ok
+test_denied_access_does_not_query_or_create_csv (__main__.VersionProbeTests.test_denied_access_does_not_query_or_create_csv) ... ok
+test_unreadable_payload_is_omitted_not_reported_unchanged (__main__.VersionProbeTests.test_unreadable_payload_is_omitted_not_reported_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 8.633s
+
+OK
+test_click_waits_for_double_click_interval_and_double_click_cancels_jump (__main__.ControllerTests.test_click_waits_for_double_click_interval_and_double_click_cancels_jump) ... ok
+test_notification_backfill_is_confirmed_only_epoch_safe_and_preserves_origin (__main__.ControllerTests.test_notification_backfill_is_confirmed_only_epoch_safe_and_preserves_origin) ... ok
+test_open_hides_only_on_success_unknown_stays_and_warns_without_archiving (__main__.ControllerTests.test_open_hides_only_on_success_unknown_stays_and_warns_without_archiving) ... ok
+test_photo_reply_and_hide_cancel_pending_jump_and_keep_existing_actions (__main__.ControllerTests.test_photo_reply_and_hide_cancel_pending_jump_and_keep_existing_actions) ... ok
+test_shell_acceptance_waits_for_foreground_and_clear_invalidates_pending_check (__main__.ControllerTests.test_shell_acceptance_waits_for_foreground_and_clear_invalidates_pending_check) ... ok
+test_summon_captures_before_focus_and_native_activation_captures_other_hwnd (__main__.ControllerTests.test_summon_captures_before_focus_and_native_activation_captures_other_hwnd) ... ok
+test_text_paste_drag_and_screen_capture_keep_the_source_before_prompt (__main__.ControllerTests.test_text_paste_drag_and_screen_capture_keep_the_source_before_prompt) ... ok
+test_unnamed_card_message_can_open_source_without_committing_a_candidate (__main__.ControllerTests.test_unnamed_card_message_can_open_source_without_committing_a_candidate) ... ok
+test_sources_persist_but_events_only_add_done_and_backfill_does_not_overwrite (__main__.MigrationTests.test_sources_persist_but_events_only_add_done_and_backfill_does_not_overwrite) ... ok
+test_v2_to_v3_keeps_all_rows_images_candidates_and_local_state (__main__.MigrationTests.test_v2_to_v3_keeps_all_rows_images_candidates_and_local_state) ... ok
+test_notification_source_is_aumid_not_display_name_or_body (__main__.NotificationMetadataTests.test_notification_source_is_aumid_not_display_name_or_body) ... ok
+test_aumid_launch_only_when_no_window_and_path_is_not_executable (__main__.RoutingTests.test_aumid_launch_only_when_no_window_and_path_is_not_executable) ... ok
+test_last_external_source_survives_own_focus_but_not_unknown_external (__main__.RoutingTests.test_last_external_source_survives_own_focus_but_not_unknown_external) ... ok
+test_minimized_restore_before_activation_and_stale_handle_rejected (__main__.RoutingTests.test_minimized_restore_before_activation_and_stale_handle_rejected) ... ok
+test_process_activation_is_preferred_to_launch_and_failure_is_safe (__main__.RoutingTests.test_process_activation_is_preferred_to_launch_and_failure_is_safe) ... ok
+test_real_native_metadata_from_synthetic_child_on_isolated_desktop (__main__.RoutingTests.test_real_native_metadata_from_synthetic_child_on_isolated_desktop) ... ok
+test_same_process_who_then_saved_title_then_main_window (__main__.RoutingTests.test_same_process_who_then_saved_title_then_main_window) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.315s
+
+OK
+test_click_hides_and_stops_timer_before_summon (__main__.ReplyNoticeTests.test_click_hides_and_stops_timer_before_summon) ... ok
+test_close_hides_stops_timer_and_ignores_already_queued_reply (__main__.ReplyNoticeTests.test_close_hides_stops_timer_and_ignores_already_queued_reply) ... ok
+test_confirmed_clear_hides_and_invalidates_queued_reply_cancel_preserves_notice (__main__.ReplyNoticeTests.test_confirmed_clear_hides_and_invalidates_queued_reply_cancel_preserves_notice) ... ok
+test_new_reply_replaces_content_and_restarts_full_five_seconds (__main__.ReplyNoticeTests.test_new_reply_replaces_content_and_restarts_full_five_seconds) ... ok
+test_position_uses_primary_available_geometry_and_plain_text (__main__.ReplyNoticeTests.test_position_uses_primary_available_geometry_and_plain_text) ... ok
+test_real_five_second_auto_hide_stops_timer (__main__.ReplyNoticeTests.test_real_five_second_auto_hide_stops_timer) ... NOTICE_AUTO_HIDE_SECONDS 5.010649699999703
+ok
+test_received_signal_shows_immediately_without_shell_or_archive_or_log_content (__main__.ReplyNoticeTests.test_received_signal_shows_immediately_without_shell_or_archive_or_log_content) ... NOTICE_DISPATCH_SECONDS 0.011974499999269028
+ok
+test_show_and_update_preserve_qt_keyboard_focus_and_native_foreground (__main__.ReplyNoticeTests.test_show_and_update_preserve_qt_keyboard_focus_and_native_foreground) ... <workspace>\outputs\WaitingFor-GitHub\WaitingFor\tests\check_reply_notice.py:80: DeprecationWarning: Function: 'QApplication.setActiveWindow(QWidget *act)' is marked as deprecated, please check the documentation for more information.
+  QApplication.setActiveWindow(target);field.setFocus();app.processEvents()
+ok
+test_warnings_still_use_shell_and_do_not_open_board_or_disable_notice_click (__main__.ReplyNoticeTests.test_warnings_still_use_shell_and_do_not_open_board_or_disable_notice_click) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.641s
+
+OK
+test_clear_cancel_preserves_pending_confirm_invalidates_old_signal_and_id_reuse (__main__.ReplyActionTests.test_clear_cancel_preserves_pending_confirm_invalidates_old_signal_and_id_reuse) ... ok
+test_close_clears_ram_pending_no_replay_on_restart_or_post_close_action (__main__.ReplyActionTests.test_close_clears_ram_pending_no_replay_on_restart_or_post_close_action) ... ok
+test_duplicate_disposition_keys_reject_and_restore_all_previous_bindings (__main__.ReplyActionTests.test_duplicate_disposition_keys_reject_and_restore_all_previous_bindings) ... ok
+test_empty_pending_native_f3_f4_are_noops_even_with_regular_cards (__main__.ReplyActionTests.test_empty_pending_native_f3_f4_are_noops_even_with_regular_cards) ... ok
+test_four_actual_native_bindings_release_on_exit (__main__.ReplyActionTests.test_four_actual_native_bindings_release_on_exit) ... ok
+test_four_custom_keys_visible_saved_by_existing_panel_and_hint_updated (__main__.ReplyActionTests.test_four_custom_keys_visible_saved_by_existing_panel_and_hint_updated) ... ok
+test_hidden_strip_keeps_latest_disposition_available (__main__.ReplyActionTests.test_hidden_strip_keeps_latest_disposition_available) ... ok
+test_keep_waiting_no_archive_or_event_and_next_new_notification_immediately_alerts (__main__.ReplyActionTests.test_keep_waiting_no_archive_or_event_and_next_new_notification_immediately_alerts) ... ok
+test_manual_done_removes_pending_and_subsequent_f4_cannot_touch_ordinary (__main__.ReplyActionTests.test_manual_done_removes_pending_and_subsequent_f4_cannot_touch_ordinary) ... ok
+test_mark_replied_archives_only_pending_card_and_records_one_done (__main__.ReplyActionTests.test_mark_replied_archives_only_pending_card_and_records_one_done) ... ok
+test_occupied_disposition_key_startup_warns_once_and_other_keys_continue (__main__.ReplyActionTests.test_occupied_disposition_key_startup_warns_once_and_other_keys_continue) ... ok
+test_old_config_new_defaults_and_four_keys_atomic_save_preserve_unrelated_fields (__main__.ReplyActionTests.test_old_config_new_defaults_and_four_keys_atomic_save_preserve_unrelated_fields) ... ok
+test_only_latest_card_is_disposed_and_same_card_refreshes_to_queue_tail (__main__.ReplyActionTests.test_only_latest_card_is_disposed_and_same_card_refreshes_to_queue_tail) ... ok
+test_recording_f3_f4_in_key_editor_never_disposes_pending_reply (__main__.ReplyActionTests.test_recording_f3_f4_in_key_editor_never_disposes_pending_reply) ... ok
+test_rename_and_day_fifteen_settlement_prune_pending_without_affecting_ordinary (__main__.ReplyActionTests.test_rename_and_day_fifteen_settlement_prune_pending_without_affecting_ordinary) ... ok
+test_reply_text_and_disposition_do_not_leak_into_events_or_other_files (__main__.ReplyActionTests.test_reply_text_and_disposition_do_not_leak_into_events_or_other_files) ... ok
+test_same_sender_multiple_cards_f4_never_bulk_archives (__main__.ReplyActionTests.test_same_sender_multiple_cards_f4_never_bulk_archives) ... ok
+test_two_second_boundary_and_reset_is_scoped_to_one_object (__main__.ReplyActionTests.test_two_second_boundary_and_reset_is_scoped_to_one_object) ... ok
+test_unconfirmed_candidate_archived_and_future_cards_never_become_pending (__main__.ReplyActionTests.test_unconfirmed_candidate_archived_and_future_cards_never_become_pending) ... ok
+test_unhandled_new_reply_after_two_seconds_refreshes_instead_of_duplicate_queue_entry (__main__.ReplyActionTests.test_unhandled_new_reply_after_two_seconds_refreshes_instead_of_duplicate_queue_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.602s
+
+OK
+
+Frozen EXE smoke (native initialization, no real chat test):
+PASS packaged EXE: tray, single instance, legacy config with four live/released hotkeys, F3/F4 empty-pending no-ops, custom toggle, topmost board, clean zero exit and empty intact SQLite.
+NATIVE_REPLY_STATUS: ReplyWatch fallback: snapshot_polling after subscribe OSError 0x80070490

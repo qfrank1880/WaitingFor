@@ -1,0 +1,35 @@
+# Python / build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.exe
+*.zip
+# Runtime data and private diagnostics
+config.json
+events.log
+app.log
+reply_seen.ids
+notification_probe.csv
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.db.*
+*.sqlite3.*
+*.bak
+*.backup
+*.log
+tools/check_native_access.json
+# Generated isolated test evidence: keep local, publish sanitized summaries only
+tests/isolated-profile-*/
+tests/tmp*/
+tests/*预览.png
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

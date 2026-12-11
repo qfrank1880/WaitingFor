@@ -1,0 +1,11 @@
+PySide6-Essentials==6.12.1
+winrt-Windows.Media.Ocr==3.2.1
+winrt-Windows.Globalization==3.2.1
+winrt-Windows.Graphics.Imaging==3.2.1
+winrt-Windows.Storage.Streams==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.UI.Notifications==3.2.1
+winrt-Windows.UI.Notifications.Management==3.2.1
+winrt-Windows.ApplicationModel==3.2.1
+
