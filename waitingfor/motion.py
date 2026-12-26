@@ -60,6 +60,7 @@ class Pose:
     brake: float = 0
     scroll: float = 0
     caught: float = 0
+    commission: float = 0
 
     def toward(self, other, t):
         if t >= 1:
@@ -424,6 +425,12 @@ class Plum:
         ink(q,'M324 459 L432 459 L431 497 L323 497 Z',
             grad(324,459,430,485,*map(self.dye,('#842b37','#c95557','#8f2831'))),EDGE,3)
         layer(q,self.food,'M348 489 L426 488 L422 534 L435 570 L386 579 L345 569 L357 520 Z',-8,-11)
+        if p.commission:
+            # Close the notch in the sash that the folded sleeves usually hide.
+            ink(q,'M323 458 Q378 461 432 458 L432 496 Q376 500 323 496 Z',
+                grad(323,460,435,492,*map(self.dye,('#933135','#c85950','#942731'))),'#702734',2.5)
+            ink(q,'M327 463 Q380 466 428 463',Qt.NoBrush,'#e48262',1.7)
+            ink(q,'M324 492 Q377 489 431 492',Qt.NoBrush,'#792834',3)
         # Open gold-edged panels swing down independently of the hakama.
         if p.coat > .001:
             q.save()
@@ -463,6 +470,21 @@ class Plum:
         joint(q,x,711,side*(21*p.stride-14*p.brake)-13*p.kick)
 
     def sleeve(self, q, s, p, distance, y):
+        if p.commission and distance>64:
+            # Join the raised cuff to the shoulder. The salute draws its own forearm.
+            high=s<0 and p.cover>=.5
+            q.save()
+            q.translate(377+p.lean,435+p.bob)
+            q.scale(s,1)
+            a=distance
+            dy=y-(435+p.bob)
+            end=dy+(123 if high else 99)
+            ink(q,f'M39 -23 Q75 -42 {a+8} {dy+1} L{a+20} {end-37} Q{a+6} {end+3} {a-43} {end-1} Q60 62 39 -23 Z',
+                grad(61,-14,77,85,'#c4a4ac','#fff9ef','#efd6d6','#b88d9c'),'#794550',3.2)
+            ink(q,f'M54 -11 Q73 21 {a-23} {end-13} Q71 52 54 -11 Z','#42996975')
+            q.restore()
+            if high:
+                return
         q.save()
         q.translate(377+p.lean,0)
         if s < 0:
@@ -542,6 +564,8 @@ class Plum:
                 layer(q,self.base,'M1640 437 L1783 437 L1783 503 L1640 503 Z',-1712,-489)
             q.restore()
         for s, d, y in [(-1,p.left,p.ly),(1,p.right,p.ry)]:
+            if p.commission and s<0 and p.cover>=.5:
+                continue
             q.save()
             q.translate(x+s*d,y)
             resting=float(p.resting>.72) if self.solid_hands else p.resting

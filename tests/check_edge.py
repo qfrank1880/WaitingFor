@@ -26,6 +26,7 @@ from isolated_reply_backend import isolate_origins
 from waitingfor.edge_motion import (idle,sprint,DASH,CYCLE,STOP,RELEASE,REACH,
                                     reach_for,DEPART,LEG,RETURN)
 from waitingfor.edge_pet import EdgePet
+from waitingfor.exposure import DURATION, delivery, next_change
 from waitingfor.tempo import real_time,scene_time,delivery_seconds,delivery_time
 from waitingfor.shuttle import (PROFILE_START, PLANT, RAMP, FRONT, registration,
                                 shoe_offset, MARKS, BRIM)
@@ -148,14 +149,54 @@ class EdgeTests(unittest.TestCase):
         self.assertEqual(p._fps,100)
         for seconds in (.5,1.0,1.75,2.5,3.0,3.5,4.0,4.75):
             now=p._started+seconds
-            self.assertEqual(p._frame(now),sprint(delivery_time(seconds),p.seed,p.reach,
-                                                   scene_time(now-p._origin)))
+            self.assertEqual(p._sample(now),delivery(seconds,p.seed,p.reach,
+                                                    scene_time(p._started-p._origin)))
         with patch('waitingfor.edge_pet.monotonic',return_value=p._started+delivery_seconds(DASH)-.01):
             p._tick()
             self.assertEqual(p.state,'dash')
         with patch('waitingfor.edge_pet.monotonic',return_value=p._started+delivery_seconds(DASH)+.01):
             p._tick()
             self.assertEqual(p.state,'hold')
+
+    def test_c2_exposures_and_stalls(self):
+        self.hit()
+        p=self.pet
+        start=p._started
+        self.assertTrue(p._frame(start).pose.caught)
+        self.assertEqual(p._sample(start+.28),p._sample(start+.43))
+        self.assertEqual(p._sample(start+4.31),p._sample(start+4.55))
+        self.assertEqual(p._frame(start+4.4).pose.letter,1)
+        self.assertGreater(p._frame(start+4.4).pose.lift,.9)
+        self.assertAlmostEqual(p._frame(start+DURATION).distance,STOP)
+        # Skip from the start to the brake without playing the missed cels.
+        with patch('waitingfor.edge_pet.monotonic',return_value=start+3.27):
+            p.frames.stop()
+            p._tick()
+            self.assertTrue(p.frames.isActive())
+            self.assertAlmostEqual(p.frames.interval(),(next_change(3.27)-3.27)*1000,delta=1)
+        self.assertEqual(self.play.call_count,1)
+        self.native_read()
+        self.assertEqual(p.state,'read')
+        self.assertEqual(p.letter.text,'周五排练')
+
+    def test_c2_short_path_and_salute(self):
+        from waitingfor.commission import actor_time
+        self.assertEqual(actor_time(-1),-1)
+        self.assertEqual(actor_time(1.82),actor_time(1.91))
+        self.assertGreater(actor_time(2.61),2.5)
+        for reach in (.58,1.1,REACH):
+            wall=0.
+            centres=[]
+            while wall<DURATION:
+                frame,clock=delivery(wall,self.pet.seed,reach,0)
+                offset=registration(frame.runner)[3]/850 if frame.runner else 0.
+                centres.append(frame.distance-offset)
+                self.assertFalse(frame.pose.snack and frame.pose.letter)
+                self.assertGreater(next_change(wall),wall)
+                wall=next_change(wall)
+            self.assertEqual(len(centres),51)
+            self.assertAlmostEqual(max(centres),min(reach,1.5584))
+            self.assertAlmostEqual(centres[-1],STOP)
 
     def test_delivery_exposure(self):
         from waitingfor.shuttle import TURN,STRIDES,RECOVER,CUT_IN,_pose_at

@@ -11,6 +11,15 @@ DURATION=2.65
 PAGE_W=394
 PAGE_H=274
 
+# Hold the fox's expression during flight. Paper and seal use continuous time.
+_ACK_KEYS=(0,4,8,12,16,20,23,26,29,31,33,35,37,39,42,44,46,48,50,52,54,59,66,71,73,75,77,79)
+
+
+def actor_time(t):
+    if t<0:
+        return t
+    return next(k for k in reversed(_ACK_KEYS) if k<=round(t*30))/30
+
 
 def paper(q):
     q.save()
@@ -78,15 +87,14 @@ def actor(q,rig,cx,cy,h,t,clock):
            left=26+139*salute,ly=535-231*salute-40*catch,
            right=24+117*catch+20*salute,ry=535-113*catch-42*salute,
            cover=salute,mouth=.14+.46*catch+.59*salute,swing=3*sin(clock*2)+9*dip,
-           toe=.7*salute)
+           toe=.7*salute,commission=1)
     draw_messenger(q,rig,Frame(p,0),cx,cy,h,clock)
-    if salute>0:
+    if salute>=.5:
         # A raised cuff crosses in front of the temple as the wrist rises.
         q.save()
         q.translate(cx,cy-h/2+4)
         q.scale(h/850,h/850)
         q.translate(17-p.left,73+p.ly)
-        q.setOpacity(ease(salute,.52,.83))
         ink(q,'M-29 1 Q-70 51 -72 131 Q-11 169 61 140 L32 16 Q5 -1 -29 1 Z',
             grad(-53,2,48,101,'#ffede2','#fffaf2','#edc7c4','#af7989'),'#784047',3.3)
         ink(q,'M-29 10 Q-53 79 -53 112 Q-64 80 -29 10 Z M32 18 Q17 53 13 100 Q29 52 32 18 Z',
@@ -103,7 +111,8 @@ def actor(q,rig,cx,cy,h,t,clock):
 
 def performance(q,rig,x,y,clock,t,caption):
     cx,cy=x-126,y+PAGE_H/2+4
-    hand=actor(q,rig,cx,cy,190,t,clock)
+    beat=actor_time(t)
+    hand=actor(q,rig,cx,cy,190,beat,clock+(beat-t))
     if t<0:
         return
     u=ease(t,.42,1.19)
@@ -147,10 +156,10 @@ def performance(q,rig,x,y,clock,t,caption):
         q.restore()
     if t>1.16:
         q.save()
-        q.setOpacity(ease(t,1.16,1.26)*(1-ease(t,1.55,1.79)))
+        q.setOpacity(ease(t,1.16,1.26)*(1-ease(t,1.41,1.63)))
         for dx,dy in ((7,-38),(37,-43),(48,7)):
             q.save()
-            q.translate(end[0]+dx,end[1]+dy)
+            q.translate(end[0]+dx+18*ease(t,1.25,1.54),end[1]+dy)
             ink(q,'M0 -11 Q2 -2 9 0 Q1 1 0 11 Q-1 1 -9 0 Q-1 -1 0 -11 Z','#fff4c6','#d98343',1.4)
             q.restore()
         q.restore()

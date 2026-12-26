@@ -105,4 +105,4 @@ Get-FileHash .\dist\WaitingFor.exe -Algorithm SHA256
 
 ## 许可证
 
-采用 [MIT License](LICENSE)，第三方组件沿用各自许可证。
+项目代码采用 [MIT License](LICENSE)，第三方组件沿用各自许可证。介绍短片配乐《夢の歩みを見上げて》（松本文紀）不在项目的 MIT 授权范围内。

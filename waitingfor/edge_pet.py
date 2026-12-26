@@ -9,12 +9,13 @@ from PySide6.QtCore import QSettings, Qt, Signal, QPoint, QRectF
 from PySide6.QtGui import QPainter, QActionGroup
 from PySide6.QtWidgets import QApplication
 
-from .edge_motion import (DASH, READ, STOP, Frame, idle, waiting, sprint, reach_for,
+from .edge_motion import (READ, STOP, Frame, idle, waiting, reach_for,
                           handover, draw_messenger)
+from .exposure import DURATION, delivery, next_change
 from .pet import Pet, Skin, DEFAULT
 from .plum_gestures import PlumGestures
 from .mail_art import MENU
-from .tempo import scene_time, delivery_time, delivery_seconds
+from .tempo import scene_time
 from .stationery import SAMPLE, Letter, draw_letter, page_layer, rows
 
 
@@ -267,6 +268,10 @@ class EdgePet(Pet):
     def _request_frame(self):
         # Keep fractional milliseconds, skip missed deadlines after a blocked UI.
         now=monotonic()
+        if self.state=="dash":
+            due=self._started+next_change(now-self._started)
+            self.frames.start(max(1,round((due-now)*1000)))
+            return
         self._deadline+=max(1,round((now-self._deadline)*self._fps))/self._fps
         self.frames.start(max(1,round((self._deadline-now)*1000)))
 
@@ -386,7 +391,7 @@ class EdgePet(Pet):
 
     def _tick(self):
         wall=monotonic()-self._started
-        if self.state=="dash" and wall>=delivery_seconds(DASH):
+        if self.state=="dash" and wall>=DURATION:
             self._switch("hold")
         elif self.state=="read" and self._reading_from+scene_time(wall)>=READ:
             self.frames.stop()
@@ -396,22 +401,26 @@ class EdgePet(Pet):
         self.update()
 
     def _frame(self,now):
+        return self._sample(now)[0]
+
+    def _sample(self,now):
         elapsed=scene_time(now-self._started)
-        clock=scene_time(now-self._origin)
+        clock=0 if self.focus_mode else scene_time(now-self._origin)
         if self.state=="dash":
-            return sprint(delivery_time(now-self._started),self.seed,self.reach,clock)
+            return delivery(now-self._started,self.seed,self.reach,scene_time(self._started-self._origin))
         if self.state=="read":
-            return handover(elapsed+self._reading_from,clock,368/self.h,self.focus_mode)
+            return handover(elapsed+self._reading_from,clock,368/self.h,self.focus_mode),clock
         if self.state=="hold":
-            return Frame(waiting(0 if self.focus_mode else clock),STOP)
-        return idle(2.8 if self.focus_mode else elapsed)
+            return Frame(waiting(clock),STOP),clock
+        return idle(2.8 if self.focus_mode else elapsed),clock
 
     def paintEvent(self,event):
         now=monotonic()
         with QPainter(self) as q:
             q.setRenderHints(QPainter.SmoothPixmapTransform|QPainter.Antialiasing)
-            draw_messenger(q,self.skin.rig,self._frame(now),self.width(),self.height()/2,
-                           self.h,0 if self.focus_mode else scene_time(now-self._origin),self.scroll,
+            frame,clock=self._sample(now)
+            draw_messenger(q,self.skin.rig,frame,self.width(),self.height()/2,
+                           self.h,clock,self.scroll,
                            self.count if self.state=="hold" else 0)
             if self.letter:
                 beat=READ if self.focus_mode else self._reading_from+scene_time(now-self._started)
