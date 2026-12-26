@@ -2,9 +2,9 @@
 
 **在电脑前等一个人回消息，不用反复拿起手机。** 写下要等的人，狐妖巫女会守在屏幕右边。Windows 收到匹配的发送者通知时，她会丢下点心，跑来递信。
 
-[![等回音 · 40 秒产品演示](assets/cover.jpg)](https://github.com/qfrank1880/WaitingFor/raw/refs/heads/main/assets/WaitingFor.mp4)
+[![等回音 · 28 秒产品演示](assets/cover.jpg)](https://github.com/qfrank1880/WaitingFor/raw/refs/heads/main/assets/WaitingFor.mp4)
 
-**[看 40 秒介绍短片](https://github.com/qfrank1880/WaitingFor/raw/refs/heads/main/assets/WaitingFor.mp4)**　·　[从源码启动](#从源码运行)　·　[设置通知](#自动提醒范围与-qq-设置)
+**[看 28 秒介绍短片](https://github.com/qfrank1880/WaitingFor/raw/refs/heads/main/assets/WaitingFor.mp4)**　·　[从源码启动](#从源码运行)　·　[设置通知](#自动提醒范围与-qq-设置)
 
 短片使用程序界面、角色动画和模拟通知。片中的识别结果为演示数据。
 
