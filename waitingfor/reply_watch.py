@@ -173,8 +173,7 @@ class ReplyMatcher:
         self.clock = clock
         self.last = {}
 
-    def match(self, senders, cards, created_at):
-        now = self.clock()
+    def candidates(self, senders, cards, created_at):
         matches = {}
         for card in cards:
             if card.closed_on is not None or card.created_at > created_at:
@@ -184,10 +183,20 @@ class ReplyMatcher:
                 continue
             if any(name_matches(card.who, sender) for sender in senders):
                 matches.setdefault(name, card.who)
+        return matches
+
+    def allow(self, target):
+        now = self.clock()
+        if now - self.last.get(target, float("-inf")) < 60:
+            return False
+        self.last[target] = now
+        return True
+
+    def match(self, senders, cards, created_at):
+        matches = self.candidates(senders, cards, created_at)
         ready = []
         for name, who in matches.items():
-            if now - self.last.get(name, float("-inf")) >= 60:
-                self.last[name] = now
+            if self.allow(name):
                 ready.append(who)
         return ready
 
@@ -243,7 +252,7 @@ class NotificationGate:
             # a baseline, unless the provider reports a genuinely newer toast.
             self._versions[ident] = (self._timestamp(notification), None, self._clock())
 
-    def consume(self, notification):
+    def consume(self, notification, *, excerpt=False):
         self.source = Source()
         try:
             ident = notification.id
@@ -303,7 +312,13 @@ class NotificationGate:
                 # AppUserModelId is the Shell identity; AppInfo.Id is only the
                 # manifest's local application ID and is not interchangeable.
                 self.source = Source(app_id[:256], "", app_id[:256])
-            return (effective_time, senders) if senders else None
+            if not senders:
+                return None
+            if excerpt:
+                # Never infer a body by splitting the sender header.
+                body = "\n".join(t.strip() for t in texts[1:] if t.strip())
+                return effective_time, senders, body[:500] + ("…" if len(body)>500 else "")
+            return effective_time, senders
         except Exception:
             return None  # A malformed notification must not kill the listener.
 
@@ -317,6 +332,9 @@ def _native_backend():
 
 
 class ReplyWatch(QObject):
+    excerpt_received = Signal(int, float, object, str)
+    include_excerpt = False
+    disabled = Signal()
     received = Signal(int, float, object)  # epoch, creation time, sender headers only
     source_received = Signal(int, float, object, object)
 
@@ -397,6 +415,7 @@ class ReplyWatch(QObject):
         self._disabled_logged = True
         self._write_status("disabled", stage, error, status)
         self.state = "disabled"
+        self.disabled.emit()
 
     def _write_status(self, kind, stage, error=None, status=None):
         fields = [f"ReplyWatch {kind}:", stage]
@@ -501,11 +520,7 @@ class ReplyWatch(QObject):
                     notification = listener.get_notification(ident)
                 except Exception:
                     continue  # Dismissed before the event could be read.
-                result = gate.consume(notification)
-                if result and not self._stop.is_set():
-                    if gate.source.source_app:
-                        self.source_received.emit(epoch, *result, gate.source)
-                    self.received.emit(epoch, *result)
+                self._deliver(gate, notification, epoch)
         finally:
             try:
                 listener.remove_notification_changed(token)
@@ -558,11 +573,18 @@ class ReplyWatch(QObject):
                 return
             if revision is not None and (not active or revision != current_revision):
                 return
-            result = gate.consume(value)
-            if result and not self._stop.is_set():
-                if gate.source.source_app:
-                    self.source_received.emit(epoch, *result, gate.source)
-                self.received.emit(epoch, *result)
+            self._deliver(gate, value, epoch)
+
+    def _deliver(self, gate, value, epoch):
+        result = (gate.consume(value, excerpt=True) if self.include_excerpt else gate.consume(value))
+        if not result or self._stop.is_set():
+            return
+        if gate.source.source_app:
+            self.source_received.emit(epoch, *result[:2], gate.source)
+        if len(result) == 3:
+            self.excerpt_received.emit(epoch, *result)
+        else:
+            self.received.emit(epoch, *result)
 
     async def _wait_for_change(self, revision, timeout=None):
         # No deadline/timer when idle. Version checks prevent lost wakeups and

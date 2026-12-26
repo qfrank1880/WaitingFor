@@ -830,7 +830,7 @@ class ControllerTests(unittest.TestCase):
     def test_reminder_keeps_cards_active_and_private_clear_and_click(self):
         with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
             folder = Path(tmp)
-            (folder/"config.json").write_text(json.dumps({"hotkey_toggle":"Ctrl+Alt+F22", "hotkey_capture":"Ctrl+Shift+F21"}), "utf-8")
+            (folder/"config.json").write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_toggle":"Ctrl+Alt+F22", "hotkey_capture":"Ctrl+Shift+F21"}), "utf-8")
             backend = FakeListener()
             stack.enter_context(patch.object(main, "ReplyWatch", lambda path, parent: ReplyWatch(path, parent, backend_factory=backend.backend)))
             stack.enter_context(patch.object(main, "chinese_available", lambda: True))

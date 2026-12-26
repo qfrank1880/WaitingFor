@@ -24,7 +24,7 @@ main.chinese_available=lambda:False
 main.tray_warning=lambda message:None
 with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp,ExitStack() as cleanup:
     folder=Path(tmp)
-    (folder/"config.json").write_text(json.dumps({"hotkey_toggle":"Ctrl+Alt+F16","hotkey_capture":"Ctrl+Shift+F15"}),"utf-8")
+    (folder/"config.json").write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_toggle":"Ctrl+Alt+F16","hotkey_capture":"Ctrl+Shift+F15"}),"utf-8")
     store=main.Store(folder/"test.db")
     ctl=main.Controller(app,store,folder)
     cleanup.callback(ctl.close)
@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp,ExitStack() a
 
     board.key_button.click();app.processEvents()
     assert board.key_panel.isVisible()
-    assert [f.keySequence().toString() for f in board.edits]==["Ctrl+Alt+F16","Ctrl+Shift+F15","Ctrl+Alt+W","Ctrl+Alt+D"]
+    assert [f.keySequence().toString() for f in board.edits]==["Ctrl+Alt+F16","Ctrl+Shift+F15","Ctrl+Shift+F13","Ctrl+Shift+F14"]
     done=next(b for b in board.key_panel.findChildren(QPushButton) if b.text()=="完成")
     done.click();app.processEvents()
     assert not board.key_panel.isVisible()

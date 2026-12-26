@@ -175,6 +175,14 @@ class Store:
         if result.rowcount:
             self._event("done")
 
+    def restart(self, card_id):
+        with self.db:
+            result = self.db.execute("UPDATE cards SET closed_on=NULL, created_at=? "
+                                     "WHERE id=? AND closed_on IS NOT NULL",
+                                     (datetime.now().timestamp(),card_id))
+        if result.rowcount:
+            self._event("restart")
+
     def clear_all(self):
         self.db.execute("PRAGMA secure_delete=ON")
         with self.db:
@@ -196,4 +204,3 @@ class Store:
         with self.db:
             self.db.execute("UPDATE cards SET closed_on=? WHERE closed_on IS NULL AND created_at < ?",
                             (today.isoformat(), cutoff))
-

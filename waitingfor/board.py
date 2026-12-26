@@ -663,13 +663,14 @@ class Board(QWidget):
     captured = Signal(object)
     keysRequested = Signal()
     keysSaved = Signal(str, str, str, str)
+    messengerKeysSaved = Signal(str, str, str, str, str)
     keysCancelled = Signal()
     replied = Signal(int)
     named = Signal(int, str)
     openRequested = Signal(int)
     sourceRequested = Signal(object)
 
-    def __init__(self, load_picture):
+    def __init__(self, load_picture, *, messenger=False):
         super().__init__(None, Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint |
                          Qt.WindowType.WindowStaysOnTopHint)
         self.setWindowTitle("等回音")
@@ -724,7 +725,11 @@ class Board(QWidget):
         self.key_panel.setObjectName("keyPanel")
         keys = _layout(QGridLayout(self.key_panel), (10, 10, 10, 10), 6)
         self.edits = []
-        for caption in ("呼出", "截屏", "继续等", "已回"):
+        captions = ["呼出", "截屏", "继续等", "已回"]
+        if messenger:
+            captions[:2] = ["写信", "识字"]
+            captions.append("收信")
+        for caption in captions:
             edit = QKeySequenceEdit()
             edit.setAttribute(Qt.WA_StyledBackground, True)
             edit.setMaximumSequenceLength(1)
@@ -733,21 +738,23 @@ class Board(QWidget):
             edit.setFixedHeight(30)
             edit.setAccessibleName(caption + "快捷键")
             self.edits.append(edit)
-        for position, (index, caption) in enumerate(((1, "截屏"), (0, "呼出"), (2, "继续等"), (3, "已回"))):
+        for position, index in enumerate([1, 0, 2, 3] + ([4] if messenger else [])):
+            caption = captions[index]
             row, column = divmod(position, 2)
             keys.addWidget(_plain(caption, "keyCaption"), row, column * 2)
             keys.addWidget(self.edits[index], row, column * 2 + 1)
         keys.setColumnStretch(1, 1)
         keys.setColumnStretch(3, 1)
         save = _button("完成", "complete")
-        save.clicked.connect(lambda: self.keysSaved.emit(*(f.keySequence().toString(QKeySequence.PortableText) for f in self.edits)))
+        saved = self.messengerKeysSaved if messenger else self.keysSaved
+        save.clicked.connect(lambda: saved.emit(*(f.keySequence().toString(QKeySequence.PortableText) for f in self.edits)))
         cancel = _button("取消", "cancel")
         cancel.clicked.connect(self.keysCancelled)
         actions = _layout(QHBoxLayout(), spacing=6)
         actions.addStretch(1)
         actions.addWidget(save)
         actions.addWidget(cancel)
-        keys.addLayout(actions, 2, 0, 1, 4)
+        keys.addLayout(actions, 2, 2 if messenger else 0, 1, 2 if messenger else 4)
         content.addWidget(self.key_panel)
         self.key_panel.hide()
         self.key_error = _plain("", "keyError")

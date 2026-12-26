@@ -47,7 +47,7 @@ def run():
     with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
         folder=Path(tmp)
         config=folder/"config.json"
-        config.write_text(json.dumps({"hotkey_capture":"Ctrl+Shift+F22","hotkey_toggle":"Ctrl+Alt+F21"}),"utf-8")
+        config.write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_capture":"Ctrl+Shift+F22","hotkey_toggle":"Ctrl+Alt+F21"}),"utf-8")
         store=main.Store(folder/"test.db")
         warnings=[]
         main.tray_warning=warnings.append
@@ -168,12 +168,12 @@ def run():
             fixture.close()
 
         # New configuration is read on restart, independent of the old SQLite shortcut row.
-        config.write_text(json.dumps({"hotkey_capture":"Ctrl+Shift+F23","hotkey_toggle":"Ctrl+Alt+F20"}),"utf-8")
+        config.write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_capture":"Ctrl+Shift+F23","hotkey_toggle":"Ctrl+Alt+F20"}),"utf-8")
         store=main.Store(folder/"test.db")
         second_ctl=main.Controller(app,store,folder)
-        assert second_ctl.keys==("Ctrl+Alt+F20","Ctrl+Shift+F23","Ctrl+Alt+W","Ctrl+Alt+D") and len(second_ctl.hotkey.live)==4
+        assert second_ctl.keys==("Ctrl+Alt+F20","Ctrl+Shift+F23","Ctrl+Shift+F13","Ctrl+Shift+F14") and len(second_ctl.hotkey.live)==4
         second_ctl.close()
-        config.write_text(json.dumps({"hotkey_capture":"Ctrl+Shift+F23","hotkey_toggle":"Ctrl+Alt+F20"}),"utf-8")
+        config.write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_capture":"Ctrl+Shift+F23","hotkey_toggle":"Ctrl+Alt+F20"}),"utf-8")
         assert sc._bind(sc.user,"RegisterHotKey",W.BOOL,W.HWND,C.c_int,W.UINT,W.UINT)(None,77,0x4006,0x86)
         try:
             store=main.Store(folder/"test.db")

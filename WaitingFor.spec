@@ -1,8 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
+import sys
 from PyInstaller.utils.hooks import collect_submodules
 
 project = Path(SPECPATH)
+draft = '--pet-draft' in sys.argv
 
 hiddenimports = []
 hiddenimports += collect_submodules('winrt.windows.media.ocr')
@@ -11,10 +13,10 @@ hiddenimports += collect_submodules('winrt.windows.applicationmodel')
 
 
 a = Analysis(
-    [str(project / 'main.py')],
+    [str(project / ('pet_draft.py' if draft else 'main.py'))],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[(str(project / 'assets' / 'messenger'), 'assets/messenger')],
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
@@ -31,7 +33,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='WaitingFor',
+    name='WaitingFor-Pet-Draft' if draft else 'WaitingFor',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -45,9 +45,10 @@ class ReplyActionTests(unittest.TestCase):
         self.folder = Path(self.stack.enter_context(tempfile.TemporaryDirectory()))
         self.stack.enter_context(patch.object(main, "chinese_available", return_value=True))
         self.shell = self.stack.enter_context(patch.object(main, "tray_warning", return_value=True))
-        # Deliberately old, two-key config: missing action keys use release defaults.
-        self.old_config = {"hotkey_toggle": "Ctrl+Alt+F20", "hotkey_capture": "Ctrl+Shift+F19", "retained": 7}
-        (self.folder/"config.json").write_text(json.dumps(self.old_config), "utf-8")
+        # A separate desktop still shares global keys with the installed messenger.
+        config = {"hotkey_toggle": "Ctrl+Alt+F20", "hotkey_capture": "Ctrl+Shift+F19",
+                  "hotkey_keep_waiting": "Ctrl+Shift+F13", "hotkey_mark_replied": "Ctrl+Shift+F14"}
+        (self.folder/"config.json").write_text(json.dumps(config), "utf-8")
         self.ctl = main.Controller(app, main.Store(self.folder/"test.sqlite3"), self.folder)
         self.stack.callback(self.ctl.close)
         self.ctl.images.waitForDone()
@@ -333,8 +334,13 @@ class ReplyActionTests(unittest.TestCase):
         self.assertEqual(self.events(), before)
 
     def test_old_config_new_defaults_and_four_keys_atomic_save_preserve_unrelated_fields(self):
+        self.ctl.close()
+        old_config = {"hotkey_toggle": "Ctrl+Alt+F20", "hotkey_capture": "Ctrl+Shift+F19", "retained": 7}
+        (self.folder/"config.json").write_text(json.dumps(old_config), "utf-8")
+        self.ctl = main.Controller(app, main.Store(self.folder/"test.sqlite3"), self.folder)
+        self.stack.callback(self.ctl.close)
         self.assertEqual(self.ctl.keys, ("Ctrl+Alt+F20", "Ctrl+Shift+F19", "Ctrl+Alt+W", "Ctrl+Alt+D"))
-        self.assertEqual(json.loads((self.folder/"config.json").read_text()), self.old_config)
+        self.assertEqual(json.loads((self.folder/"config.json").read_text()), old_config)
         self.ctl.save_keys("Ctrl+Alt+F20", "Ctrl+Shift+F19", "Ctrl+Alt+F18", "Ctrl+Shift+F17")
         keys = self.ctl.keys
         self.assertEqual(main.load_keys(self.folder), (keys, ""))
@@ -407,7 +413,7 @@ class ReplyActionTests(unittest.TestCase):
         api = C.WinDLL("user32", use_last_error=True)
         api.RegisterHotKey.argtypes = [W.HWND, C.c_int, W.UINT, W.UINT]
         api.UnregisterHotKey.argtypes = [W.HWND, C.c_int]
-        self.assertTrue(api.RegisterHotKey(None, 321, 0x4003, 0x57))
+        self.assertTrue(api.RegisterHotKey(None, 321, 0x4006, 0x7C))
         try:
             self.shell.reset_mock()
             ctl = main.Controller(app, main.Store(self.folder/"test.sqlite3"), self.folder)
@@ -438,7 +444,7 @@ class ReplyActionTests(unittest.TestCase):
 
     def test_reply_text_and_disposition_do_not_leak_into_events_or_other_files(self):
         self.add(); self.reply()
-        self.assertEqual(self.ctl.reply_notice.hint.text(), "Ctrl+Alt+W 继续等 · Ctrl+Alt+D 已回")
+        self.assertEqual(self.ctl.reply_notice.hint.text(), "Ctrl+Shift+F13 继续等 · Ctrl+Shift+F14 已回")
         self.assertEqual(self.ctl.reply_notice.caption.text(), "「Alice」可能有新回复\n点击查看看板")
         self.native_action(2); self.reply(); self.native_action(3)
         for line in self.events().decode().splitlines():

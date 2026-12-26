@@ -22,7 +22,7 @@ app.setQuitOnLastWindowClosed(False)
 with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
     folder=Path(tmp)
     path=folder/"config.json"
-    path.write_text(json.dumps({"hotkey_toggle":"Ctrl+Alt+F21","hotkey_capture":"Ctrl+Shift+F22"}),"utf-8")
+    path.write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_toggle":"Ctrl+Alt+F21","hotkey_capture":"Ctrl+Shift+F22"}),"utf-8")
     store=main.Store(folder/"test.db")
     ctl=main.Controller(app,store,folder)
     board=ctl.board
@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
         QTest.keyClick(board.edits[1],Qt.Key_F19,Qt.ControlModifier|Qt.ShiftModifier)
         save=next(b for b in board.key_panel.findChildren(QPushButton) if b.text() in ("保存","完成"))
         save.click();app.processEvents()
-        keys=("Ctrl+Alt+F20","Ctrl+Shift+F19","Ctrl+Alt+W","Ctrl+Alt+D")
+        keys=("Ctrl+Alt+F20","Ctrl+Shift+F19","Ctrl+Shift+F13","Ctrl+Shift+F14")
         assert ctl.keys==keys and not board.key_panel.isVisible()
         assert main.load_keys(folder)==(keys,"")
         assert len(ctl.hotkey.live)==4

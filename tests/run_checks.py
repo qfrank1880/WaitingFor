@@ -1,4 +1,4 @@
-"""Run batch-one checks on a private desktop and retain the output for each DPR."""
+"""Run regression checks on a private desktop and retain the output for each DPR."""
 import ctypes as C
 from ctypes import wintypes as W
 import os
@@ -55,6 +55,8 @@ try:
         ("check_source_jump.py",1.5,"source-jump.log"),
         ("check_reply_notice.py",1.5,"reply-notice.log"),
         ("check_reply_actions.py",1.5,"reply-actions.log"),
+        ("check_pet.py",1.5,"pet.log"),
+        ("check_edge.py",1.5,"messenger.log"),
     ]
     for script,ratio,filename in cases:
         os.environ["QT_SCALE_FACTOR"]=str(ratio/baseline)
@@ -68,7 +70,7 @@ try:
         assert create(str(pythonw),args,None,None,False,0,None,str(root),C.byref(startup),C.byref(process)),C.get_last_error()
         close(process.thread)
         try:
-            if wait(process.process,40000)!=0:
+            if wait(process.process,180000 if script in ("check_edge.py","check_pet.py") else 40000)!=0:
                 subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],capture_output=True)
                 raise AssertionError("Private desktop check timed out")
             code=W.DWORD()

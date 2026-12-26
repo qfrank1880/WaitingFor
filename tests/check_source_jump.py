@@ -205,7 +205,7 @@ class ControllerTests(unittest.TestCase):
         stack.enter_context(patch.object(main,"ReplyWatch",lambda path,parent:ReplyWatch(path,parent,backend_factory=lambda:(Denied(),1,0,1))))
         stack.enter_context(patch.object(main,"chinese_available",lambda:True))
         messages=[];stack.enter_context(patch.object(main,"tray_warning",lambda text:(messages.append(text) or True)))
-        (folder/"config.json").write_text(json.dumps({"hotkey_toggle":"Ctrl+Alt+F20","hotkey_capture":"Ctrl+Shift+F19"}),"utf-8")
+        (folder/"config.json").write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_toggle":"Ctrl+Alt+F20","hotkey_capture":"Ctrl+Shift+F19"}),"utf-8")
         store=Store(folder/"test.db");ctl=main.Controller(app,store,folder);stack.callback(ctl.close)
         ctl.images.waitForDone();app.processEvents()
         return ctl,context,backend,messages

@@ -101,3 +101,28 @@ def extract(lines, title=""):
         return next((name for line in lines if .22 <= line.x < .84 and .015 <= line.y < .15
                      if (name := _name(line.text)) and len(name) <= 16), "")
     return ""
+
+
+def note_sender(lines, title=""):
+    """A visible sender label or chat header only. Never infer from body text."""
+    rows=[Line(clean(line.text),line.x,line.y) for line in lines if line.text.strip()]
+    explicit=set()
+    for i,row in enumerate(rows):
+        label=re.fullmatch(r'(?:聊天对象|联系人|发件人|发送人|对方|From)\s*[:：]\s*(.+)',row.text,re.I)
+        if label:
+            explicit.add(_name(label[1]))
+        elif re.fullmatch(r'(?:聊天对象|联系人|发件人|发送人)[:：]?',row.text) and i+1<len(rows):
+            nxt=rows[i+1]
+            if abs(nxt.y-row.y)<.07:
+                explicit.add(_name(nxt.text))
+    explicit.discard('')
+    if explicit:
+        return next(iter(explicit)) if len(explicit)==1 else ''
+    # Window metadata selects a layout, never supplies an unobserved name.
+    if re.search(r'微信|WeChat|QQ|企业微信|飞书|钉钉',title,re.I):
+        possible={_name(line.text) for line in rows if .20<=line.x<.82 and .01<=line.y<.145
+                  and not re.search(r'[:：]|^QQ$|^飞书$|^钉钉$|^企业微信$',line.text,re.I)}
+        possible={s for s in possible if 2<=len(s)<=28}
+        if len(possible)==1:
+            return next(iter(possible))
+    return ''

@@ -40,7 +40,7 @@ def wait(predicate):
 
 def controller(folder, available=True):
     folder.mkdir(exist_ok=True)
-    (folder/"config.json").write_text(json.dumps({"hotkey_toggle":"Ctrl+Alt+F16","hotkey_capture":"Ctrl+Shift+F15"}),"utf-8")
+    (folder/"config.json").write_text(json.dumps({"hotkey_keep_waiting":"Ctrl+Shift+F13","hotkey_mark_replied":"Ctrl+Shift+F14","hotkey_toggle":"Ctrl+Alt+F16","hotkey_capture":"Ctrl+Shift+F15"}),"utf-8")
     if available is None:
         main.chinese_available=recognition.chinese_available
     else:

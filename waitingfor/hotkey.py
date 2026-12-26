@@ -93,14 +93,15 @@ class GlobalHotkey(QObject):
         self.live = {}
         app.installNativeEventFilter(self.filter)
 
-    def configure(self, keys):
+    def configure(self, keys, *, unchanged=()):
         keys = tuple(keys)
-        if len(keys) not in (2, 4):
-            raise ValueError("需要提供两个或四个快捷键。")
+        if len(keys) not in (2, 4, 5):
+            raise ValueError("快捷键数量不正确。")
         entries = []
         normalized = []
         failed = []
-        for label, shortcut in zip(("呼出", "截屏", "继续等", "已回"), keys):
+        labels = ("写信", "截图识字") if len(keys)==5 else ("呼出", "截屏")
+        for label, shortcut in zip((*labels, "继续等", "已回", "收信"), keys):
             try:
                 entry = _binding(shortcut, self.api)
                 normalized.append(entry[0])
@@ -117,7 +118,7 @@ class GlobalHotkey(QObject):
             wanted[self.ID] = (*opened[1:], "capture" if same else "open")
         if shot is not None and not same:
             wanted[self.ID + 1] = (*shot[1:], "capture")
-        for index, action in ((2, "keep_waiting"), (3, "mark_replied")):
+        for index, action in ((2, "keep_waiting"), (3, "mark_replied"), (4, "receive")):
             if index >= len(entries) or entries[index] is None:
                 continue
             entry = entries[index]
@@ -134,7 +135,11 @@ class GlobalHotkey(QObject):
                 self.live[ident] = entry
             else:
                 shortcut = entries[ident - self.ID]
-                failed.append(shortcut[0] + " 注册失败，可能已被占用。")
+                # An already occupied, unchanged board command must not block
+                # editing just the receive key. All newly edited keys are strict.
+                index = ident - self.ID
+                if index >= len(unchanged) or shortcut[0] != unchanged[index]:
+                    failed.append(shortcut[0] + " 注册失败，可能已被占用。")
         return tuple(normalized), failed
 
     def suspend(self):
